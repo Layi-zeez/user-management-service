@@ -1,5 +1,7 @@
-import  registerUser  from "../services/auth.service"
+import { access } from "node:fs";
+import  {loginUser, registerUser}  from "../services/auth.service"
 import { Request, Response } from "express";
+import { PrismaClientRustPanicError } from "@prisma/client/runtime/library";
 export const register = async (req: Request, res: Response) => {
     try {
         //destruction 
@@ -16,3 +18,28 @@ export const register = async (req: Request, res: Response) => {
         
     }
 } 
+
+
+export const login = async (req: Request, res: Response) => {
+    try {
+        const {email, password} = req.body
+        const result = await loginUser(email, password)
+        res.status(200).json({
+            message: "User login successfully",
+            accessToken: result.accessToken, 
+            refreshToken: result.refreshToken,
+            user: {
+                id: result.existingUser.id,
+                email: result.existingUser.email,
+                firstName: result.existingUser.firstName,
+                lastName: result.existingUser.lastName,
+                role: result.existingUser.role,
+            },
+
+        })
+
+    } catch (error){
+        res.status(401).json({message: (error as Error).message})
+
+    }
+}

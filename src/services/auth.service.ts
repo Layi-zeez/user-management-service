@@ -1,7 +1,8 @@
 import prisma from "../config/prisma";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken"
 
-const registerUser = async (email: string, password: string, firstName: string, lastName: string) => {
+export const registerUser = async (email: string, password: string, firstName: string, lastName: string) => {
     const existingUser = await prisma.user.findUnique({
         where: { email },
     });
@@ -14,5 +15,25 @@ const registerUser = async (email: string, password: string, firstName: string, 
 
 }
 
+export const loginUser = async (email: string, password: string) => {
+    const existingUser = await prisma.user.findUnique({
+        where: {email},
+    });
+    if (!existingUser){
+        throw new Error("Invalid credential")
+    }
+    else if (await bcrypt.compare(password, existingUser.password) === false){
+        throw new Error("Invalid credential")
+    }
+    const accessToken = jwt.sign({ id: existingUser.id, firstName: existingUser.firstName, lastName: existingUser.lastName, role: existingUser.role }, process.env.JWT_SECRET!, 
+        { expiresIn: "15m" })
+    const refreshToken= jwt.sign({ id: existingUser.id, firstName: existingUser.firstName, lastName: existingUser.lastName, role: existingUser.role }, process.env.JWT_REFRESH_SECRET!, 
+        { expiresIn: "7d" })
+    await prisma.user.update({
+        where: {id: existingUser.id},
+        data: {refreshToken}
+    })
+    return { accessToken, refreshToken, existingUser }
+}
 
-export default registerUser
+
