@@ -7,3 +7,6 @@ dist/
 .claude/
 .windsurf/
 skills-lock.json
+src/test-db.ts
+.postman/
+postman/
