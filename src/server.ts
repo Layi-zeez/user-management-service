@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express"
 import authRoutes  from "./routes/authRoutes"
+import userRoutes from "./routes/user.routes"
 dotenv.config()
 
 const app = express()
@@ -11,6 +12,7 @@ app.get("/health", (req, res) => {
 })
 const PORT = process.env.PORT || 3000
 app.use("/api/auth", authRoutes)
+app.use("/api/users", userRoutes);
 app.listen(PORT, () => {
     console.log(`app running on http://localhost:${PORT}`)
 })
