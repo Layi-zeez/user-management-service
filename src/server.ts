@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import express from "express"
-import authRoutes  from "./routes/authRoutes"
+import authRoutes  from "./routes/auth.routes"
 import userRoutes from "./routes/user.routes"
 dotenv.config()
 

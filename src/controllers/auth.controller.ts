@@ -1,7 +1,5 @@
-import { access } from "node:fs";
 import  {loginUser, registerUser}  from "../services/auth.service"
 import { Request, Response } from "express";
-import { PrismaClientRustPanicError } from "@prisma/client/runtime/library";
 export const register = async (req: Request, res: Response) => {
     try {
         //destruction 
