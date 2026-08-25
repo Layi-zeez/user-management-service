@@ -87,7 +87,6 @@ export const forgetPasswordController = async (req: Request, res: Response) => {
         const rawToken = await forgetPassword(email)
         res.status(200).json({
         message: "If an account exists with that email, a reset token has been generated",
-        resetToken: rawToken,
         });
     } catch (error) {
         res.status(500).json({message: (error as Error).message})

@@ -2,6 +2,7 @@ import prisma from "../config/prisma";
 import bcrypt from "bcrypt";
 import jwt, { JwtPayload } from "jsonwebtoken"
 import crypto from "crypto"
+import { sendResetEmail } from "./email.service";
 
 export const registerUser = async (email: string, password: string, firstName: string, lastName: string) => {
     const existingUser = await prisma.user.findUnique({
@@ -81,7 +82,8 @@ export const forgetPassword = async (email: string) => {
         where: { id: user.id },
         data: { resetToken: hashedToken, resetTokenExpiry: new Date(Date.now() + 15 * 60 * 1000) }
     })
-    return rawToken;
+    await sendResetEmail(user.email, rawToken);
+    return { message: "If an account exists, a reset link has been sent" };
 }
 
 
