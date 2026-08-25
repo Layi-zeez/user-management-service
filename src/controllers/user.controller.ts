@@ -1,6 +1,7 @@
 import { getAllUsers, getUserById, deleteUser, updateUser } from "../services/user.service";
 import { Response } from "express";
 import { AuthRequest } from "../interfaces/auth.interface"
+import { updateUserSchema } from "../validations/user.validation";
 
 
 
@@ -52,7 +53,7 @@ export const updateUserController = async (req: AuthRequest, res: Response) => {
         if (req.user?.role !== "ADMIN" && req.user?.id !== id){
             return res.status(403).json({message: "Forbidden"})
         }
-
+        
         const {firstName, lastName, email} = req.body;
         const updatedUser = await updateUser(id, {firstName, lastName, email})
         res.status(200).json({updatedUser})
