@@ -14,7 +14,7 @@ export const loginSchema = Joi.object({
     password: Joi.string().min(6).required(),
 })
 
-export const forgetPasswordSchema = Joi.object({
+export const forgotPasswordSchema = Joi.object({
     email: Joi.string().email().required(),
 })
 
